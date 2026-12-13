@@ -1,0 +1,28 @@
+:root { --blau:#0a4d9c; --gelb:#ffcc00; --bg:#fff; --text:#16202c; --linie:#c9d2dd; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#141b24; --text:#eef2f7; --linie:#364354; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { margin:0; display:flex; height:100vh; height:100dvh; font-family:Overpass,sans-serif; background:var(--bg); color:var(--text); }
+#panel { width:360px; overflow-y:auto; padding:16px; border-right:1px solid var(--linie); }
+#karte { flex:1; }
+h1 { margin:0 0 12px; font-size:1.5rem; }
+label { display:block; margin:10px 0; }
+input, select, button { font:inherit; width:100%; padding:10px; margin-top:4px; border-radius:8px; border:1px solid var(--linie); background:var(--bg); color:var(--text); }
+input[type=range] { padding:0; accent-color:var(--blau); }
+button { cursor:pointer; }
+#los { background:var(--blau); color:#fff; font-weight:700; border:0; margin-top:12px; }
+#los:disabled { opacity:.5; }
+.neben { font-size:.9rem; }
+#schnell { display:flex; gap:4px; }
+#schnell button { padding:6px 0; }
+.schild { background:var(--gelb); color:#000; border:3px solid #000; border-radius:10px; padding:10px 14px; }
+.schild strong { display:block; font-size:2rem; }
+#schritte { padding-left:22px; }
+#schritte li { padding:8px 0; border-bottom:1px solid var(--linie); cursor:pointer; }
+#schritte small { display:block; opacity:.7; }
+@media (max-width:700px) {
+  body { flex-direction:column-reverse; }
+  #panel { width:100%; height:55%; border:0; }
+  #karte { flex:none; height:45%; }
+}
