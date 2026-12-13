@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Mein Navi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <h1>Mein Navi</h1>
+    <form id="form">
+      <label>Start <input id="start" required placeholder="z. B. Marienplatz, München"></label>
+      <button type="button" id="hier" class="neben">Meinen Standort als Start</button>
+      <label>Ziel <input id="ziel" required placeholder="z. B. Hauptbahnhof, Augsburg"></label>
+      <label>Fahrzeug
+        <select id="fahrzeug">
+          <option value="auto">Auto</option>
+          <option value="motorrad">Motorrad</option>
+          <option value="moped">Moped</option>
+          <option value="lkw">Lkw</option>
+        </select>
+      </label>
+      <label>Meine Geschwindigkeit: <b><span id="wert">100</span> km/h</b>
+        <input type="range" id="tempo" min="20" max="200" step="5" value="100">
+      </label>
+      <div id="schnell"></div>
+      <button id="los">Route berechnen</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="ergebnis" hidden>
+      <div class="schild">
+        <strong id="zeit"></strong>
+        <span id="km"></span>
+      </div>
+      <p id="details"></p>
+      <button type="button" id="folgen" class="neben">Live-Standort anzeigen</button>
+      <ol id="schritte"></ol>
+    </section>
+  </aside>
+  <main id="karte"></main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
